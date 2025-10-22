@@ -656,5 +656,23 @@ const products = [
       "apparel",
       "mens"
     ]
+  },{
+    id: "ghethie2-3212-453y-c8d4-35jhlsfak390",
+    image: "images/products/backpack.jpg",
+    name: "Uni sex black back-pack",
+    rating: {
+      stars: 4.5,
+      count: 2456
+    },
+    priceCents: 3400,
+  },{
+    id: "id1",
+    image: "images/products/umbrella.jpg",
+    name: "Umbrella",
+    rating: {
+      stars: 4,
+      count: 132
+    },
+    priceCents: 1500
   }
 ];
