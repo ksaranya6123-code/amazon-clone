@@ -9,8 +9,9 @@ import {products,getProduct} from '../../data/products.js';
 import {formatCurrency} from '../utils/money.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
+import {deliveryOptions, getDeliveryOption, calculateDeliveryDate} from '../../data/deliveryOptions.js';
 import { renderPaymentSummary } from './paymentSummary.js';
+import {renderCheckoutHeader} from './checkoutHeader.js';
 
  export function renderOrderSummary(){
   let cartSummaryHTML = '';
@@ -25,14 +26,7 @@ import { renderPaymentSummary } from './paymentSummary.js';
 
   const deliveryOption = getDeliveryOption(deliveryOptionId);
 
-  const today = dayjs();
-  const deliveryDate = today.add(
-    deliveryOption.deliveryDays,
-    'days'
-  );
-  const dateString = deliveryDate.format(
-    'dddd, MMMM D'
-  );
+    const dateString = calculateDeliveryDate(deliveryOption);
 
     cartSummaryHTML +=
 
@@ -84,14 +78,8 @@ import { renderPaymentSummary } from './paymentSummary.js';
     function deliveryOptionsHTML(matchingProduct,cartItem){
       let html = '';
       deliveryOptions.forEach((deliveryOption) => {
-        const today = dayjs();
-        const deliveryDate = today.add(
-          deliveryOption.deliveryDays,
-          'days'
-        );
-        const dateString = deliveryDate.format(
-          'dddd, MMMM D'
-        );
+       
+        const dateString = calculateDeliveryDate(deliveryOption);
 
         const priceString = deliveryOption.priceCents === 0
           ? 'FREE'
@@ -127,9 +115,8 @@ import { renderPaymentSummary } from './paymentSummary.js';
 
       removeFromCart(productId);
     
-
-      const container = document.querySelector(`.js-cart-item-container-${productId}`)
-      container.remove(); 
+      renderCheckoutHeader();
+      renderOrderSummary();
       renderPaymentSummary();
       updateCartQuantity();
       });
@@ -155,7 +142,9 @@ import { renderPaymentSummary } from './paymentSummary.js';
     document.querySelectorAll('.js-save-link').forEach((link) => {
       link.addEventListener('click',() => {
         const productId = link.dataset.productId;
-      
+        const container = document.querySelector(`.js-cart-item-container-${productId}`);
+
+        container.classList.remove('is-editing-quantity');
 
         const quantityInput = document.querySelector(`.js-quantity-input-${productId}`);
         const newQuantity = Number(quantityInput.value);
@@ -166,14 +155,9 @@ import { renderPaymentSummary } from './paymentSummary.js';
           return;
         }
         updateQuantity(productId,newQuantity);
-        
-        const container = document.querySelector(`.js-cart-item-container-${productId}`);
-        container.classList.remove('is-editing-quantity');
-
-
-        const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
-        quantityLabel.innerHTML = newQuantity;
-        updateCartQuantity();
+        renderCheckoutHeader();
+        renderOrderSummary();
+        renderPaymentSummary();
       });
     });
 
