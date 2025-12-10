@@ -8,14 +8,19 @@ import {loadCart} from '../data/cart.js'
 //import '../data/backend-practice.js';
 
 async function loadPage(){
-  await loadProductFetch();
 
-  await new Promise((resolve) => {
-  loadCart(() => {
-    resolve('value2');
+  try{
+    await loadProductFetch();
+
+    await new Promise((resolve) => {
+    loadCart(() => {
+      resolve('value2');
+      });
     });
-  });
-
+  } catch(error){
+    console.log('unexpected error. please try again later.');
+  }
+  
   renderCheckoutHeader();
   renderOrderSummary();
   renderPaymentSummary();
