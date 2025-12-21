@@ -124,7 +124,10 @@ export function removeFromCart(productId){
   const xhr = await fetch('https://supersimplebackend.dev/cart');
   const txt = await xhr.text();
   console.log(txt);
-  
+  return txt;
  }
 
- 
+ export function resetCart(){
+    cart = [];
+    saveToStorage();
+ } 
