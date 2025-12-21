@@ -119,4 +119,12 @@ export function removeFromCart(productId){
    xhr.open('GET','https://supersimplebackend.dev/cart');
    xhr.send();
  }
+
+ export async function loadCartFetch(){
+  const xhr = await fetch('https://supersimplebackend.dev/cart');
+  const txt = await xhr.text();
+  console.log(txt);
+  
+ }
+
  
